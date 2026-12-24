@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow — a simple, clean task manager.">
+  <title>TaskFlow — Get things done</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TaskFlow home"><span class="brand-mark">✓</span> taskflow</a>
+      <span class="today" id="today"></span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+      <h1>Make room for<br><span>what matters.</span></h1>
+      <p class="subtitle">A little progress each day adds up to big results.</p>
+    </section>
+
+    <section class="summary" aria-label="Task summary">
+      <div class="summary-card">
+        <span class="summary-label">Total tasks</span>
+        <strong id="totalCount">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Completed</span>
+        <strong id="completedCount">0</strong>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Still to do</span>
+        <strong id="pendingCount">0</strong>
+      </div>
+    </section>
+
+    <section class="tasks-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">STAY ON TRACK</p>
+          <h2>Your tasks</h2>
+        </div>
+        <span class="task-total" id="taskTotalLabel">0 tasks</span>
+      </div>
+
+      <form id="taskForm" class="add-form">
+        <label class="sr-only" for="taskInput">New task</label>
+        <input id="taskInput" type="text" maxlength="100" placeholder="What needs to get done?" autocomplete="off" required>
+        <button type="submit">＋ <span>Add task</span></button>
+      </form>
+
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button class="filter active" data-filter="all" type="button">All</button>
+        <button class="filter" data-filter="pending" type="button">Pending</button>
+        <button class="filter" data-filter="completed" type="button">Completed</button>
+      </div>
+
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">✦</div>
+        <h3>Nothing on your list yet</h3>
+        <p>Add your first task and make today count.</p>
+      </div>
+    </section>
+
+    <footer>Made with focus. <span>© <span id="year"></span> TaskFlow</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
